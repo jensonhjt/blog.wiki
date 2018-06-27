@@ -12,3 +12,8 @@ common operations and commands
     git reset --soft origin/master
     git pull
     ```
+* **查看添加远端仓库**：
+    ```
+    git remote -v
+    git remote add [alias] [url]    //"url for http/ssh protocol"
+    ```
