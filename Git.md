@@ -17,3 +17,8 @@ common operations and commands
     git remote -v
     git remote add [alias] [url]    //"url for http/ssh protocol"
     ```
+* **使文件、文件夹脱离git管理**：
+    ```
+    git rm --cached [file_name]
+    git rm -r --cached [directory_name]
+    ```
