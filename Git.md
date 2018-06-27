@@ -6,3 +6,9 @@ common operations and commands
     git reset --hard origin/branch_name
     git pull
     ```
+* **本地库软复位**（回退最后一次commit，本地库中变更会保留）：
+    ```
+    git fetch --all
+    git reset --soft origin/master
+    git pull
+    ```
