@@ -22,3 +22,8 @@ common operations and commands
     git rm --cached [file_name]
     git rm -r --cached [directory_name]
     ```
+* **删除具备权限仓库的远端分支**：
+    ```
+    git push origin --delete [the_remote_branch]
+    说明：<origin> is remote named for the repository
+    ```
