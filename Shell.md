@@ -23,3 +23,16 @@ common operations and commands
     _删除120分钟之前修改过的文件_
     find ./ -mmin +120 -type f | xargs rm -rf
     ```
+* **Linux/UNIX性能统计工具Sar(Sysstat)**：
+    ```
+    查看CPU使用率（每隔1s打印一次）
+    sar -u ALL 1
+
+    查看CPU每个核使用率（负载）
+    sar -P ALL 1
+
+    查看Memory使用率（负载）
+    sar -r 1
+
+    查看network使用率（负载）
+    sar -n DEV 1
