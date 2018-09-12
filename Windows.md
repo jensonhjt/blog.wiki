@@ -9,3 +9,9 @@
     b2 bc 49 0d d4 2a ae 08 05 43 72 8d 97 87 bf f6 50 99 6e 96 5f 6c ac 0d 70 0f a3 ac 79 bf 99 81
     CertUtil: -hashfile 命令成功完成。  
     ```
+* 通过ip地址查询主机名
+
+  **nbtstat /A \<IPaddress\>**
+    ```
+    nbtstat /A 10.0.0.99
+    ```
