@@ -15,3 +15,18 @@
     ```
     nbtstat /A 10.0.0.99
     ```
+* WMIC(Windows Management InstrumentationCommand Line)
+
+  **创建各种进程**
+    ```
+    wmic process call create “[Process Name]”
+    wmic process call create “taskmgr.exe”
+    ```
+  **终止进程**
+    ```
+    wmic process where name=”explorer.exe” call terminate
+    ```
+  **查询系统设置**
+    ```
+    wmic environment get Description, VariableValue
+    ```
