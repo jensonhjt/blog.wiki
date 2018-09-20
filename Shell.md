@@ -36,3 +36,14 @@ common operations and commands
 
     查看network使用率（负载）
     sar -n DEV 1
+* **ip命令**：
+    ```
+    查询路由
+    ip route show
+
+    添加路由
+    ip route add 172.0.0.0/8 via 192.168.0.1 dev eth0
+
+    删除路由
+    ip route del 172.0.0.0/8
+    ```
