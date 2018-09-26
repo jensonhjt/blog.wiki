@@ -46,4 +46,8 @@ common operations and commands
 
     删除路由
     ip route del 172.0.0.0/8
+
+    添加虚拟网络命名空间，并在虚拟网络中调用bash
+    ip netns add net0
+    ip netns exec net0 bash
     ```
