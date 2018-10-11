@@ -65,3 +65,10 @@ common operations and commands
        Remote machine:
          nc -e /bin/bash local_machine 8088
     ```
+* **循环执行shell命令**：
+    
+    **while : ;do \<command\>; done;**
+    ```
+    每隔1s查询一下process_name进程，直到输入Ctrl+c才停止
+    while : ; do ps -ef|grep process_name|grep -v grep; sleep 1; done;
+    ```
