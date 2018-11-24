@@ -72,3 +72,9 @@ common operations and commands
     每隔1s查询一下process_name进程，直到输入Ctrl+c才停止
     while : ; do ps -ef|grep process_name|grep -v grep; sleep 1; done;
     ```
+* **生成全二进制1的文件**：
+
+    **dd if=/dev/zero bs=1 count=1024 | tr "\000" "\377" > foo**
+    ```
+    利用dd命令生成全0的1k数据，然后用tr替换功能成全1的FF数据，写入文件
+    ```
