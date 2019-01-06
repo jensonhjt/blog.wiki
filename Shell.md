@@ -78,11 +78,10 @@ common operations and commands
     ```
     利用dd命令生成全0的1k数据，然后用tr替换功能成全1的FF数据，写入文件
     ```
-* **跟踪可执行ELF程序的系统调用**：
+* **跟踪可执行ELF文件程序的系统调用**：
 
-    **strace - trace system calls and signals**
-
-    **ltrace - A library call tracer**
+    **ltrace /usr/bin/id**  
     ```
-    ltrace /usr/bin/id
+    strace - trace system calls and signals  
+    ltrace - A library call tracer
     ```
