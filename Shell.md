@@ -85,3 +85,10 @@ common operations and commands
     strace - trace system calls and signals  
     ltrace - A library call tracer
     ```
+* **关闭ASLR的方法**：
+
+    **setarch x86_64 -R program_bin**  
+    ```
+    在x86_64架构下，利用setarch工具关闭program_bin的地址随机功能  
+    Linux supports different execution domains (aka personalities ) for each process.
+    ```
