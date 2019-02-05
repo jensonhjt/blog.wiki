@@ -25,8 +25,15 @@
     ```
 * **查找命令**：
     ```
-    :set ignorecase　	忽略大小写的查找
-    :set noignorecase　	不忽略大小写的查找
-    *			查找光标所在的单词
-    #			反向查找光标所在的单词
+    /text　             向前查找text，按n查找下一个，按N健查找前一个
+    ?text　             向后反向查找text，按n查找下一个，按N健查找前一个
+    :set ignorecase     忽略大小写的查找
+    :set noignorecase   不忽略大小写的查找
+    *                   查找光标所在的单词
+    #                   反向查找光标所在的单词
+    :set hlsearch       高亮搜索结果
+    :set nohlsearch     关闭高亮搜索显示
+    :nohlsearch         关闭当前的高亮显示
+    :set incsearch      增量搜索模式
+    :set wrapscan       重新搜索
     ```
