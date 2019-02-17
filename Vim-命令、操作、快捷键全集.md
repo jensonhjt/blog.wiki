@@ -1,5 +1,9 @@
+# [The ultimate Vim configuration: vimrc](https://github.com/amix/vimrc)
+
+![VIM](https://dnp4pehkvoo6n.cloudfront.net/43c5af597bd5c1a64eb1829f011c208f/as/Ultimate%20Vimrc.svg)
+
 版权声明：节选自 刘遄老师@微博 
-================
+================================================
 * **在vim窗口中打开一个新文件**：
     ```
     :open file_name
