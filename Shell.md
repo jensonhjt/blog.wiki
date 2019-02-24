@@ -92,3 +92,22 @@ common operations and commands
     在x86_64架构下，利用setarch工具关闭program_bin的地址随机功能  
     Linux supports different execution domains (aka personalities ) for each process.
     ```
+    * **进程树pstree的用法**：
+
+    **pstree -npu -al 2244**  
+    ```
+    sshd,2244
+    `-sshd,2263,scz
+      `-bash,2264
+          `-vi,2341 some.txt
+    ```
+    **pstree -H \`pidof -s vi\` -npu**  
+    ```
+    systemd(1)-+-systemd-journal(223)
+           ...
+           |-sshd(651)-+-sshd(1185)-+-bash(1204)
+           |           |            `-bash(2271)---pstree(2401)
+           |           |-sshd(2244)---sshd(2263,scz)---bash(2264)---vi(2341)
+           |           `-sshd(2342)---sshd(2349,scz)---bash(2350)
+           ...
+    ```
