@@ -9,6 +9,12 @@ common operations and commands
     find . -name '*.sh'|xargs grep -n 'passw' > searchResult_0.txt
     find . -name '*.sh' -exec grep -nH 'passw' {} \; > searchResult_1.txt
     ```
+* **搜索当前目录二进制文件的内容**：
+    ```
+    grep -irnH --binary-file=text "passwd" ./
+    grep -i -r -n -H -a "password" ./
+    ```
+
 * **按日期时间过滤删除文件**：
     ```
     删除2天之前的修改过的所有文件
