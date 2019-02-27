@@ -13,6 +13,7 @@ common operations and commands
     ```
     grep -irnH --binary-file=text "passwd" ./
     grep -i -r -n -H -a "password" ./
+    strings binaryFile | grep 'passwd='
     ```
 
 * **按日期时间过滤删除文件**：
