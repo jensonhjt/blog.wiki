@@ -99,7 +99,7 @@ common operations and commands
     在x86_64架构下，利用setarch工具关闭program_bin的地址随机功能  
     Linux supports different execution domains (aka personalities ) for each process.
     ```
-    * **进程树pstree的用法**：
+* **进程树pstree的用法**：
 
     **pstree -npu -al 2244**  
     ```
@@ -117,4 +117,18 @@ common operations and commands
            |           |-sshd(2244)---sshd(2263,scz)---bash(2264)---vi(2341)
            |           `-sshd(2342)---sshd(2349,scz)---bash(2350)
            ...
+    ```
+* **chattr和lsattr的用法**：
+
+    [Linux chattr and lsattr commands](https://www.computerhope.com/unix/chattr.htm)
+
+    [Manage file and directory attributes using chattr and lsattr command](https://www.linuxtechi.com/file-directory-attributes-in-linux-using-chattr-lsattr-command/)
+
+    **Make files immutable(不可更改)**  
+    ```
+    sudo chattr +i immutable && lsattr immutable
+    ```
+    **Make files append-only**  
+    ```
+    sudo chattr +a appendonly && lsattr appendonly
     ```
