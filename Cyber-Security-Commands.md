@@ -1,6 +1,20 @@
 shell commands
 ================
-* **see every process running as root (real & effective ID) in user format**：
+### ps
+  * see every process running as root (real & effective ID) in user format：
     ```
     ps -U root -u root u
+    ```
+### openssl
+  * 获取服务器端的证书链，末端就是根证书：
+    ```
+    openssl s_client -connect [ip]:[port] –showcerts
+    ```
+  * 服务器端验证客户端身份，通过指定客户端证书：
+    ```
+    openssl s_client -connect [ip]:[port] -cert [serverCA.pem] -state
+    ```
+  * 查看证书的具体内容：
+    ```
+    openssl x509 -text -in [server.pem]
     ```
