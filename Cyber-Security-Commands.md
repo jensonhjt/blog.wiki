@@ -17,6 +17,7 @@ shell commands
   * 查看证书的具体内容：
     ```
     openssl x509 -text -in [server.pem]
+    echo | openssl s_client -connect [ip]:[port] 2>/dev/null | openssl x509 -text
     ```
 ### whois and nc
   * 客户端(被攻击者)：
