@@ -33,3 +33,12 @@ shell commands
     ```
     nmap -sS -sV -vv -sC -Pn -p1-65535 -oX scan_tcp_result.xml [ip_addr]
     ```
+### netstat
+  * 查询tcp协议监听的端口，并显示进程id、进程名及用户属主：
+    ```
+    netstat -tple --numeric-hosts --numeric-ports
+    ```
+  * 查询udp协议监听的端口，并显示进程id、进程名及用户属主：
+    ```
+    netstat -uple --numeric-hosts --numeric-ports
+    ```
