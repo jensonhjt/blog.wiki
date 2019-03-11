@@ -42,3 +42,12 @@ shell commands
     ```
     netstat -uple --numeric-hosts --numeric-ports
     ```
+### find
+  * 查找无主文件是否存在
+    ```
+    find / \( -nouser -o -nogroup \) -print
+    ```
+  * 查找设置了setuid和setgid位的文件
+    ```
+    find / -type f \( -perm -4000 -o -perm -2000 \) -print
+    ```
