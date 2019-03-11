@@ -28,3 +28,8 @@ shell commands
     ```
 	nc -l -p 4444
     ```
+### nmap
+  * TCP端口扫描：
+    ```
+    nmap -sS -sV -vv -sC -Pn -p1-65535 -oX scan_tcp_result.xml [ip_addr]
+    ```
