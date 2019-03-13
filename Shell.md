@@ -132,3 +132,15 @@ common operations and commands
     ```
     sudo chattr +a appendonly && lsattr appendonly
     ```
+* **tree的用法：打印树状目录结构**：
+
+    **tree -apgu --dirsfirst**  
+    ```
+    .
+    ├── [drwx------ root     root    ]  .ssh
+    │   ├── [-rw------- root     root    ]  authorized_keys
+    │   └── [-rw-r--r-- root     root    ]  known_hosts
+    ├── [-rw------- root     root    ]  .history
+    ├── [-rw------- root     root    ]  .lesshst
+    ├── [-rw------- root     root    ]  .vimrc
+    ```
