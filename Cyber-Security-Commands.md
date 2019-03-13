@@ -51,3 +51,7 @@ shell commands
     ```
     find / -type f \( -perm -4000 -o -perm -2000 \) -print
     ```
+  * 查找SQLite数据库文件
+    ```
+    find / -type f|xargs file|egrep -i "sqlite.*database"
+    ```
