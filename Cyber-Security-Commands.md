@@ -36,11 +36,11 @@ shell commands
 ### netstat
   * 查询tcp协议监听的端口，并显示进程id、进程名及用户属主：
     ```
-    netstat -tple --numeric-hosts --numeric-ports
+    netstat -tnple
     ```
   * 查询udp协议监听的端口，并显示进程id、进程名及用户属主：
     ```
-    netstat -uple --numeric-hosts --numeric-ports
+    netstat -unple
     ```
 ### find
   * 查找无主文件是否存在
