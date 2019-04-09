@@ -45,6 +45,17 @@ shell commands
     ```
     nmap -sU -A -v3 -Pn -n -p1-65535 --max-scan-delay 10 --reason -oX scan_udp_result.xml [ip_addr]
     ```
+  * 探测主机存活：  
+    - *默认的主机存活发现四种方式：*
+        + ICMP echo request
+        + TCP SYN to port 443
+        + TCP ACK to port 80
+        + ICMP timestamp request  
+    
+    + *仅用ICMP echo发现存活的主机：*
+    ```
+    nmap -sn -PE -n 192.168.0.0/24
+    ```
 ### netstat
   * 查询tcp协议监听的端口，并显示进程id、进程名及用户属主：
     ```
