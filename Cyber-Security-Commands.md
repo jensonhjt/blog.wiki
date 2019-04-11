@@ -78,3 +78,8 @@ shell commands
     ```
     find / -type f|xargs file|egrep -i "sqlite.*database"
     ```
+### python:pyftpdlib
+  * 一行python命令开启ftp服务
+    ```
+    python -m pyftpdlib -p 2121
+    ```
