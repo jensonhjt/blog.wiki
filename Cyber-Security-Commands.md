@@ -83,3 +83,22 @@ shell commands
     ```
     python -m pyftpdlib -p 2121
     ```
+### ipcs 检查消息队列、共享内存和信号量的读写修改权限
+  * ipcs -m     //IPC共享内存资源
+    ```   
+    ------ Shared Memory Segments --------
+    key        shmid      owner      perms      bytes      nattch     status      
+    0x20170108 720897     root       666        4096       2                       
+    0x00000000 4784130    root       600        1028       2          dest         
+  * ipcs -q     //IPC消息队列资源
+    ```
+    ------ Message Queues --------
+    key        msqid      owner      perms      used-bytes   messages    
+    0x8400152c 98307      root       600        0            0           
+    0x00001e61 425992     root       666        0            0           
+    ```
+  * ipcs -s     //IPC信号量资源
+    ```
+    ------ Semaphore Arrays --------
+    key        semid      owner      perms      nsems     
+    0x20161227 65536      root       666        1 
