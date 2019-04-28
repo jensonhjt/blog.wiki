@@ -199,3 +199,17 @@ common operations and commands
     用户级任务调度目录：/var/spool/cron/
     系统级任务调度文件：/etc/crontab
     ```
+### ipcs 显示进程间通信工具的信息
+  * 显示消息队列、共享内存和信号量的信息   
+    ```   
+    ipcs -a     //显示三类所有信息
+    ```
+  * 系统IPC参数查询
+    ```
+    ipcs -l
+    ```
+  * 修改IPC系统参数
+    ```
+    vi /etc/sysctl.conf
+    sysctl -p
+    ```
