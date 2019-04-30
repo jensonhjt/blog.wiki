@@ -213,3 +213,8 @@ common operations and commands
     vi /etc/sysctl.conf
     sysctl -p
     ```
+### urandom & tr & head
+  * 生成64个长度的随机字符串
+    ```
+    echo $(head /dev/urandom | tr -dc A-Za-z0-9 | head -c 64)
+    ```
