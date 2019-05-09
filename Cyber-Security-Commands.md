@@ -90,6 +90,7 @@ shell commands
     key        shmid      owner      perms      bytes      nattch     status      
     0x20170108 720897     root       666        4096       2                       
     0x00000000 4784130    root       600        1028       2          dest         
+    ```
   * ipcs -q     //IPC消息队列资源
     ```
     ------ Message Queues --------
@@ -102,3 +103,12 @@ shell commands
     ------ Semaphore Arrays --------
     key        semid      owner      perms      nsems     
     0x20161227 65536      root       666        1 
+### inotify-tools Linux系统文件监控
+  * inotifywait     //收集有关文件访问信息
+    ```   
+    inotifywait -o /tmp/etc.log -mrq --timefmt '%y/%m/%d/%H:%M' --format '%T %w %f %e' -e create,modify,move,delete /etc
+    ```   
+  * inotifywatch    //收集被监视的文件系统的统计数据
+    ```
+    inotifywatch -v -e access -e modify -t 60 -r ~/.beagle
+    ```
