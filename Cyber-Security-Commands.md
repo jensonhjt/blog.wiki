@@ -41,6 +41,10 @@ shell commands
     ```
     nmap -sS -sV -v3 -sC -Pn -n -p1-65535 --max-scan-delay 10 --reason -oX scan_tcp_result.xml [ip_addr]
     ```
+  * TLS/SSL端口扫描：
+    ```
+    nmap -sS -v3 --script=ssl* -sV -n -p [port] [ip_addr]
+    ```
   * UDP端口扫描：
     ```
     nmap -sU -A -v3 -Pn -n -p1-65535 --max-scan-delay 10 --reason -oX scan_udp_result.xml [ip_addr]
