@@ -116,3 +116,9 @@ shell commands
     ```
     inotifywatch -v -e access -e modify -t 60 -r ~/.beagle
     ```
+  * inotifywait --exclude     //排除指定后缀文件  
+    不支持两次--exclude，否则后面的规则将覆盖前面的规则
+    ```
+    排除监控已.tar.gz或.rpm的文件
+    inotifywait --exclude '^(.*\.tar\.gz|.*\.rpm)$ /home
+    ```
