@@ -34,7 +34,7 @@
 
   **解压.zip压缩文件**
    - *-x 带目录解压*
-   + *-o"%%~na" 输出zip名文件夹*
+   + *-o"%%~na" 输出到当前目录zip名文件夹*
     ```
     @echo off
     FOR /R %%a IN (*.zip) DO (
@@ -47,10 +47,11 @@
   + *-si 从标准输入读取*
   - *-aoa 已存在文件默认覆盖*
   + *-ttar 标准输入识别为TAR文件*
+  - *-o"%%~dpna" 输出到原始路径zip名文件夹*
     ```
     @echo off
     FOR /R %%a IN (*.tar.gz) DO (
-        7z.exe x "%%a" -so | 7z.exe x -aoa -si -ttar -o"%%~na"
+        7z.exe x "%%a" -so | 7z.exe x -aoa -si -ttar -o"%%~dpna"
         DEL /F "%%a"
     )
     ```
