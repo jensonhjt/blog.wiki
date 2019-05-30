@@ -30,3 +30,29 @@
     ```
     wmic environment get Description, VariableValue
     ```
+* 命令行7-Zip递归(Recursive)解压缩zip/tar/tar.gz/tar.bz2
+
+  **解压.zip压缩文件**
+   - *-x 带目录解压*
+   + *-o"%%~na" 输出zip名文件夹*
+    ```
+    @echo off
+    FOR /R %%a IN (*.zip) DO (
+        7z.exe x "%%a" -o"%%~na"
+        DEL /F "%%a"
+    )
+    ```
+  **解压.tar.gz压缩文件**
+  - *-so 输出到标准输出*
+  + *-si 从标准输入读取*
+  - *-aoa 已存在文件默认覆盖*
+  + *-ttar 标准输入识别为TAR文件*
+    ```
+    @echo off
+    FOR /R %%a IN (*.tar.gz) DO (
+        7z.exe x "%%a" -so | 7z.exe x -aoa -si -ttar -o"%%~na"
+        DEL /F "%%a"
+    )
+    ```
+  **参考链接**  
+    https://www.dotnetperls.com/7-zip-examples
