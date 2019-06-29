@@ -62,16 +62,37 @@ common operations and commands
 
     查看network使用率（负载）
     sar -n DEV 1
-* **ip命令**：
+* **ip/route命令**：
     ```
     查询路由
-    ip route show
+    # route
+    # route -n
+    # ip route show
+    # ip route list
 
     添加路由
-    ip route add 172.0.0.0/8 via 192.168.0.1 dev eth0
+    # route add default gw 192.168.1.254 eth0
+    # ip route add 192.168.1.0/24 dev eth0
 
     删除路由
     ip route del 172.0.0.0/8
+    
+    路由添加持久化
+    RHEL/CentOS/Fedora Linux
+    1. Edit /etc/sysconfig/network and set default gateway IP address:
+    ## setup default gateway ##
+    GATEWAY=192.168.1.254
+    
+    2. add additional static route for eth1 by editing /etc/sysconfig/network-scripts/route-eth0 file as follows:
+    10.0.0.0/8 via 10.10.29.65 dev eth1
+    
+    Debian / Ubuntu Linux
+    1. Edit /etc/network/interfaces file, enter:
+    up route add -net 192.168.1.0 netmask 255.255.255.0 gw 192.168.1.254
+    
+    Generic method on Linux
+    Edit /etc/rc.d/rc.local or /etc/rc.local, enter：
+    /sbin/ip route add 192.168.1.0/24 dev eth0
 
     添加虚拟网络命名空间，并在虚拟网络中调用bash
     ip netns add net0
