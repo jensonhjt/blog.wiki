@@ -49,7 +49,8 @@ common operations and commands
     _删除120分钟之前修改过的文件_
     find ./ -mmin +120 -type f | xargs rm -rf
     ```
-### Linux/UNIX性能统计工具Sar(Sysstat)：
+### Linux/UNIX性能统计工具Sar(Sysstat)/iostat：
+#### sar ####
     ```
     查看CPU使用率（每隔1s打印一次）
     sar -u ALL 1
@@ -62,6 +63,16 @@ common operations and commands
 
     查看network使用率（负载）
     sar -n DEV 1
+#### iostat ####
+    ```
+    查看TPS和吞吐量信息(磁盘读写速度单位为KB)，数据显示每隔1秒刷新一次，统计10次
+    iostat -d -k 1 10
+    
+    查看TPS和吞吐量信息(磁盘读写速度单位为MB)，数据显示每隔2秒刷新一次
+    iostat -d -m 2
+    
+    查看块设备使用率（%util）、响应时间（await） iostat -c 1 10 #查看cpu状态
+    iostat -d -x -k 1 10
 ### ip/route命令：
     ```
     查询路由
