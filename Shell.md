@@ -32,6 +32,20 @@ common operations and commands
     ```
     grep -v 'pattern1' filename
     ```
+  * Context Line Control/匹配行的前后
+    ```
+    搜索匹配的pattern行及后2行
+    grep -A 2 'pattern' filename
+    
+    搜索匹配的pattern行及前2行
+    grep -B 2 'pattern1' filename
+    
+    搜索匹配的pattern行及前后2行
+    grep -C 2 'pattern' filename
+    grep -C2 'pattern' filename
+    grep -2 'pattern' filename
+    grep --context=2 'pattern' filename
+    ```
   * [15 Practical Grep Command Examples In Linux / UNIX](https://www.thegeekstuff.com/2009/03/15-practical-unix-grep-command-examples/)
 
 ### 按日期时间过滤删除文件：
