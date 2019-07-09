@@ -122,3 +122,16 @@ shell commands
     排除监控已.tar.gz或.rpm的文件
     inotifywait --exclude '^(.*\.tar\.gz|.*\.rpm)$ /home
     ```
+### 一行开启http_server
+  * python2
+    ```   
+    python -m SimpleHTTPServer 8888
+    ```   
+  * python3
+    ```
+    python3 -m http.server
+    ```
+  * php
+    ```
+    php -S IP:Port -t ~/webserverroot
+    ```
