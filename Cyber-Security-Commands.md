@@ -69,6 +69,10 @@ shell commands
     ```
     netstat -unple
     ```
+  * 监控激活状态的tcp连接：
+    ```
+    while :; do netstat -natp >> activeNetworkConnections.log; sleep 1; done;
+    ```
 ### find
   * 查找无主文件是否存在
     ```
