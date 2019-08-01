@@ -19,6 +19,13 @@ shell commands
     openssl x509 -text -in [server.pem]
     echo | openssl s_client -connect [ip]:[port] 2>/dev/null | openssl x509 -text
     ```
+
+  * 解析配置的ciphers，查看密钥交换算法等信息：
+    ```
+    openssl ciphers -v -s -tls1_2 'EECDH+ECDSA+AESGCM:!MEDIUM:!LOW:!aNULL:!eNULL:!EXPORT:!3DES:!DES:!MD5:!PSK:!RC4'|grep TLSv1.2
+    ```
+
+
 ### whois and nc
   * 客户端(被攻击者)：
     ```
