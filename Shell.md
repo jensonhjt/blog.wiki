@@ -264,3 +264,8 @@ common operations and commands
     ```
     echo $(head /dev/urandom | tr -dc A-Za-z0-9 | head -c 64)
     ```
+### rpm2cpio & cpio & rpm 
+  * 当前目录解压rpm安装包
+    ```
+    rpm2cpio ./example-1.1-1.x86_64.rpm | cpio -idmv
+    ```
