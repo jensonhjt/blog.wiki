@@ -24,8 +24,10 @@ shell commands
     ```
     openssl ciphers -v -s -tls1_2 'EECDH+ECDSA+AESGCM:!MEDIUM:!LOW:!aNULL:!eNULL:!EXPORT:!3DES:!DES:!MD5:!PSK:!RC4'|grep TLSv1.2
     ```
-
-
+  * Verifying a Private Key Matches a Certificate
+    ```
+    (openssl x509 -modulus -noout -in server_cert.crt | openssl md5 ; openssl rsa -modulus -noout -in server_pri.key | openssl md5) | uniq
+    ```
 ### whois and nc
   * 客户端(被攻击者)：
     ```
