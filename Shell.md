@@ -269,3 +269,16 @@ common operations and commands
     ```
     rpm2cpio ./example-1.1-1.x86_64.rpm | cpio -idmv
     ```
+### 解压及拆包命令
+  * 解压后缀名为 .tar.gz 的文件并删除
+    ```   
+    find ./ -name '*.tar.gz' | while read tgzf; do tar -xvz -f ${tgzf} > /dev/null; rm -f ${tgzf}; done
+    ```
+  * 解压后缀名为 .zip 的文件并删除
+    ```
+    find ./ -name '*.zip' | while read zipf; do unzip -o ${zipf} > /dev/null; rm -f ${zipf}; done
+    ```
+  * 解压后缀名为 .rpm 的文件并删除
+    ```
+    find ./ -name '*.rpm' | while read tmprpm; do rpm2cpio ${tmprpm} | cpio -dimv > /dev/null; rm -f ${tmprpm}; done
+    ```
