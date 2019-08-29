@@ -148,3 +148,19 @@ shell commands
     ```
     php -S IP:Port -t ~/webserverroot
     ```
+### lsof
+  * find listening TCP port list by process PID(IPv4 or IPv6)
+    ```   
+	lsof -i4 -P -n | grep LISTEN | grep "process_id"
+	lsof -i6 -P -n | grep LISTEN | grep "process_id"
+	lsof -i -P -n | grep LISTEN | grep "process_name"
+    ```   
+  * find listening UDP port list by process PID(IPV4 or IPv6)
+    ```   
+    lsof -P -n -i 4UDP
+    lsof -P -n -i 6UDP
+    ```   
+  * find TCP port binding 192.168.0.1
+    ```
+    lsof -i TCP@192.168.0.1 -P -n | grep LISTEN
+    ```
