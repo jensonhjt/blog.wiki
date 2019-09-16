@@ -282,3 +282,12 @@ common operations and commands
     ```
     find ./ -name '*.rpm' | while read tmprpm; do rpm2cpio ${tmprpm} | cpio -dimv > /dev/null; rm -f ${tmprpm}; done
     ```
+### ps
+  * CMD/args 包含在方括号中，如果COMMAND包含在方括号中，则表示是内核进程
+  * Sometimes the process args will be unavailable; when this happens, ps will instead print the executable name in brackets
+    ```   
+    #ps -ef | more 
+    UID        PID PPID  C STIME TTY          TIME CMD
+    root         1    0  0 17:00 ?        00:00:02 /sbin/init
+    root         2    0  0 17:00 ?        00:00:00 [kthreadd]
+    ```
