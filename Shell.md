@@ -210,19 +210,17 @@ common operations and commands
     ├── [-rw------- root     root    ]  .vimrc
     ```
 ### crontab的用法：
-
-    **查询指定用户的定时任务**  
+  * 查询指定用户的定时任务
     ```    
     crontab -u root -l
     ```
-    **编辑当前用户的定时任务**  
+  * 编辑当前用户的定时任务
     ```    
     crontab -e
     ```
-    **示例**  
+  * 用户级任务调度文件/var/spool/cron/root示例
     ```
     分钟 小时 日 月 星期 运行的命令
-    
     * * * * * myCommand             // 每1分钟执行一次
     3,15 * * * * myCommand          // 每小时的第3和第15分钟执行
     3,15 8-11 * * * myCommand       // 在上午8点到11点的第3和第15分钟执行
@@ -231,19 +229,22 @@ common operations and commands
     30 21 * * * myCommand           // 每晚的21:30执行
     10 1 * * 6,0 myCommand          // 每周六、周日的1 : 10执行
     ```
-    **忽略邮件日志**   
+  * 忽略邮件日志
     ```
     每条任务调度执行完毕，系统都会将任务输出信息通过电子邮件的形式发送给当前系统用户，这样日积月累，
     日志信息会非常大，可能会影响系统的正常运行，因此，将每条任务进行重定向处理非常重要。
-    
     0 */3 * * * /usr/local/apache2/apachectl restart >/dev/null 2>&1
     ```
-    **cron相关文件**   
+  * cron相关文件
     ```
     守护进程：/usr/sbin/crond or /usr/sbin/cron
     日志文件：/var/log/cron
     用户级任务调度目录：/var/spool/cron/
     系统级任务调度文件：/etc/crontab
+    ```
+  * 系统启动时自动执行一次命令(/etc/crontab)
+    ```
+    @reboot    root    myCommand > /dev/null 2>&1
     ```
 ### ipcs 显示进程间通信工具的信息
   * 显示消息队列、共享内存和信号量的信息   
