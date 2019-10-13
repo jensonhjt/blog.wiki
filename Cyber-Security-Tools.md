@@ -9,3 +9,7 @@
 > Windows: C:\ProgramData\Tenable\Nessus\conf\nessusd.db   
 【参考链接】   
 > [The Advanced Settings page allows you to manually configure Nessus.](https://docs.tenable.com/nessus/Content/SettingsAdvanced.htm)
+* 史上最全Windows安全工具锦集@FreeBuf   
+>“工欲善其事，必先利其器。”   
+>近日，深信服安全团队整理了一些常见的PE工具、调试反汇编工具、应急工具、流量分析工具和WebShell查杀工具，希望可以帮助到一些安全行业的初学者。   
+>https://www.freebuf.com/sectool/215644.html
