@@ -55,5 +55,15 @@
         DEL /F "%%a"
     )
     ```
+  **解压.rpm文件**
+    ```
+    @echo off
+    FOR /R %%a IN (*.rpm) DO (
+    	7z.exe e "%%a" -otmp
+    	7z.exe x tmp/* -o*
+    	rd /s /q tmp
+        DEL /F "%%a"
+    )
+    ```
   **参考链接**  
     https://www.dotnetperls.com/7-zip-examples
