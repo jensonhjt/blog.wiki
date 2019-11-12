@@ -164,3 +164,18 @@ shell commands
     ```
     lsof -i TCP@192.168.0.1 -P -n | grep LISTEN
     ```
+### audit
+  * auditctl - a utility to assist controlling the kernel's audit system
+    ```   
+	auditctl -w /etc/shadow -p wa -k identity
+    auditctl -a always,exit -F path=/etc/shadow -F perm=wa
+	auditctl -d always,exit -F path=/etc/shadow -F perm=wa -k identity
+    ```   
+  * ausearch - a tool to query audit daemon logs
+    ```   
+    ausearch -i -k delete -if /var/log/audit/audit.log.4
+    ```   
+  * aureport - a tool that produces summary reports of audit daemon logs
+    ```
+    aureport -x --summary -i
+    ```
