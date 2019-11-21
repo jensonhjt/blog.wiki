@@ -28,6 +28,10 @@ shell commands
     ```
     (openssl x509 -modulus -noout -in server_cert.crt | openssl md5 ; openssl rsa -modulus -noout -in server_pri.key | openssl md5) | uniq
     ```
+  * 查询系统中OpenSSL库版本信息：
+    ```
+    while IFS= read -r line; do echo $line; strings $line|grep "OpenSSL 1.0"; echo "====="; done < <(find / -name libssl* 2>/dev/null)
+    ```
 ### whois and nc
   * 客户端(被攻击者)：
     ```
