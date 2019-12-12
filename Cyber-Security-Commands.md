@@ -86,6 +86,10 @@ shell commands
     ```
     while :; do netstat -natp >> activeNetworkConnections.log; sleep 1; done;
     ```
+  * 查询绑定在本地的TCP端口：
+    ```
+    netstat -tple --numeric-hosts --numeric-ports|grep -e "127.0.0.1:" -e "::1:"
+    ```
 ### find
   * 查找无主文件是否存在
     ```
