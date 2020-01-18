@@ -187,3 +187,8 @@ shell commands
     ```
     aureport -x --summary -i
     ```
+### tcpdump
+  * capture only ssl/tls handshake
+    ```   
+    tcpdump -ni eth0 -p -s 65535 -c 300 "tcp and host www.baidu.com and port 443" -w tls.cap
+    ```   
