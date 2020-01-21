@@ -195,8 +195,8 @@ shell commands
 ### netcat/nc
   * UDP mode connect
     ```   
-    server:
+    [server]
       netcat -ul -p 8888
-    client:
+    [client]
       netcat -u server_ip_addr 8888
     ```   
