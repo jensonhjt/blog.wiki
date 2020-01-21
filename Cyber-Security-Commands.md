@@ -192,3 +192,11 @@ shell commands
     ```   
     tcpdump -ni eth0 -p -s 65535 -c 300 "tcp and host www.baidu.com and port 443" -w tls.cap
     ```   
+### netcat/nc
+  * UDP mode connect
+    ```   
+    server:
+      netcat -ul -p 8888
+    client:
+      netcat -u server_ip_addr 8888
+    ```   
