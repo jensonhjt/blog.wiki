@@ -24,10 +24,9 @@ common operations and commands
     _删除120分钟之前修改过的文件_
     find ./ -mmin +120 -type f | xargs rm -rf
     ```
-  * 搜索特定类型文件内容，输出到文本文件
+  * 搜索目录中排除/proc路径
     ```
-    find . -name '*.sh'|xargs grep -n 'passw' > searchResult_0.txt
-    find . -name '*.sh' -exec grep -nH 'passw' {} \; > searchResult_1.txt
+    find / -path /proc -prune -o -type f -perm -0002 -exec ls -lh {} \;
     ```
 ### grep
   * 搜索当前目录二进制文件的内容
