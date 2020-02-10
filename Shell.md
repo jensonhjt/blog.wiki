@@ -4,7 +4,27 @@ common operations and commands
     ```
     io_ftds_status show -p $(ps -ef|grep processName|grep -v grep|awk '{print $2}')
     ```
-* **搜索特定类型文件内容，输出到文本文件**：
+### find
+  * 搜索特定类型文件内容，输出到文本文件
+    ```
+    find . -name '*.sh'|xargs grep -n 'passw' > searchResult_0.txt
+    find . -name '*.sh' -exec grep -nH 'passw' {} \; > searchResult_1.txt
+    ```
+  * 按日期时间过滤删除文件
+    ```
+    删除2天之前的修改过的所有文件
+    find ./ * -mtime +2 -exec rm {} \;
+
+    删除2天之前一天内修改过的文件
+    find ./ * -mtime 2 -exec rm {} \;
+
+    删除2天之内的修改过的文件
+    find ./ * -mtime -2 -type f -exec rm {} \;
+
+    _删除120分钟之前修改过的文件_
+    find ./ -mmin +120 -type f | xargs rm -rf
+    ```
+  * 搜索特定类型文件内容，输出到文本文件
     ```
     find . -name '*.sh'|xargs grep -n 'passw' > searchResult_0.txt
     find . -name '*.sh' -exec grep -nH 'passw' {} \; > searchResult_1.txt
@@ -47,22 +67,6 @@ common operations and commands
     grep --context=2 'pattern' filename
     ```
   * [15 Practical Grep Command Examples In Linux / UNIX](https://www.thegeekstuff.com/2009/03/15-practical-unix-grep-command-examples/)
-
-### 按日期时间过滤删除文件：
-
-    ```
-    删除2天之前的修改过的所有文件
-    find ./ * -mtime +2 -exec rm {} \;
-
-    删除2天之前一天内修改过的文件
-    find ./ * -mtime 2 -exec rm {} \;
-
-    删除2天之内的修改过的文件
-    find ./ * -mtime -2 -type f -exec rm {} \;
-
-    _删除120分钟之前修改过的文件_
-    find ./ -mmin +120 -type f | xargs rm -rf
-    ```
 ### Linux/UNIX性能统计工具Sar(Sysstat)/iostat：
 #### sar ####
     ```
