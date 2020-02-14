@@ -24,9 +24,13 @@ common operations and commands
     _删除120分钟之前修改过的文件_
     find ./ -mmin +120 -type f | xargs rm -rf
     ```
-  * 搜索目录中排除/proc路径
+  * 搜索目录中排除/proc路径全局可写文件，并显示出来
     ```
     find / -path /proc -prune -o -type f -perm -0002 -exec ls -lh {} \;
+    ```
+  * 在根目录中排除/proc和/sys，搜索全局可写的目录
+    ```
+    find / \( -path /proc -o -path /sys \) -prune -o -type d -perm /o=w -print
     ```
 ### grep
   * 搜索当前目录二进制文件的内容
