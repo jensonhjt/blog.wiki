@@ -192,6 +192,14 @@ shell commands
     ```   
     tcpdump -ni eth0 -p -s 65535 -c 300 "tcp and host www.baidu.com and port 443" -w tls.cap
     ```   
+  * monitor HTTP traffic including request and response headers and message body
+    ```   
+    tcpdump -i lo -A -s0 'tcp port 80 and (((ip[2:2] - ((ip[0]&0xf)<<2)) - ((tcp[12]&0xf0)>>2)) != 0)'
+    ```   
+  * capture loopback traffic on port 8989
+    ```   
+    tcpdump -i lo -nn -s0 -vv port 8989
+    ```   
 ### netcat/nc
   * UDP mode connect
     ```   
